@@ -22,8 +22,13 @@ PASS  finite divisibility checks, double, large, by row 15627 1323 9736 [10175, 
 'Crossing.signed_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Crossing.form_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Crossing.exclude_via_form' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS  all 14 declarations from Audit use standard axioms only
+'Crossing.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.after_removing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.two_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.exclude_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  all 18 declarations from Audit use standard axioms only
 PASS  Lean rejected forcing a third large term
 PASS  Lean rejected allowing zero in the strict lower endpoint
+PASS  Lean rejected inferring a third extra term from the same deficit
 replaying Audit with --fresh
 PASS  fresh kernel replay of Audit and its imports

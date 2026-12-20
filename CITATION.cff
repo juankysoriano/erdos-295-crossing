@@ -9,15 +9,17 @@ authors:
   - family-names: Soriano
     given-names: Juan
     website: "https://github.com/juankysoriano"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-20"
 repository-code: "https://github.com/juankysoriano/erdos-295-crossing"
-url: "https://github.com/juankysoriano/erdos-295-crossing/releases/tag/v1.0.0"
+url: "https://github.com/juankysoriano/erdos-295-crossing/releases/tag/v1.1.0"
 license: Apache-2.0
 abstract: >-
   For denominators at least N, the first consecutive harmonic crossing
-  gives the exact shortest length only for N equal to 1, 2 or 3. Includes
-  a written proof, exact finite checks and Lean proofs for the transfer.
+  gives the shortest length only at N equal to 1, 2 or 3. For large N
+  one extra term is also impossible. For solutions of polynomial length
+  the number of runs diverges with N. The proof is written, with
+  exact finite checks and Lean proofs of the arithmetic transfer.
   Partial progress on Erdős Problem 295. The article and TeX are licensed
   separately under CC BY 4.0.
 keywords:

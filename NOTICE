@@ -1,5 +1,5 @@
 The first harmonic crossing in short Egyptian fractions
-Version 1.0.0 · 20 December 2026
+Version 1.1.0 · 20 December 2026
 
 Juan Soriano (@juankysoriano) initiated and leads this project.
 OpenAI Codex (GPT-6) developed and wrote the new mathematical arguments,
@@ -12,7 +12,9 @@ https://creativecommons.org/licenses/by/4.0/
 
 The mathematical argument uses the linear form of Ao Yuan and Qikai Gao
 for Erdős 288 and builds on Jacob Branch's work on the harmonic crossing
-in Erdős 295. The references and the scope of each input are in the article.
+in Erdős 295. The argument for several intervals adapts the method of
+Cinna Davis and OpenAI Codex for Erdős 288. The article records the
+references and the scope of each input.
 The Python and Lean files are our own implementations.
 
 Lean, Mathlib and Python are external dependencies with their original

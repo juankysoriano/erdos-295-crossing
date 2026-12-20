@@ -2,7 +2,7 @@
 \input{layout.tex}
 \newcommand{\shortname}{The first harmonic crossing}
 \hypersetup{pdftitle={The first harmonic crossing in short Egyptian fractions},
-pdfsubject={Exact equality classification and two large denominators for Erdős Problem 295}}
+pdfsubject={The first two lengths and a separation theorem for signed harmonic intervals}}
 \newcommand{\den}{\operatorname{den}}
 \newcommand{\lcm}{\operatorname{lcm}}
 \newcommand{\e}{\mathrm e}
@@ -16,7 +16,7 @@ pdfsubject={Exact equality classification and two large denominators for Erdős 
 \begin{document}
 \startpaper{NUMBER THEORY}{The first harmonic crossing\\in short Egyptian fractions}
 
-\textbf{Abstract.} Starting with $1/N$, add consecutive unit fractions until the sum first reaches or exceeds one. Can the same number of distinct unit fractions with denominators at least $N$ give exactly one? We prove that this happens precisely at $N=1,2,3$. With one more term, every sufficiently late solution consists of the consecutive prefix up to the crossing, excluding the last fraction, followed by two exponentially small fractions. We use a linear form of \yg{} for a different problem, together with a finite argument of \br. The divergence question of Erdős remains open.
+\textbf{Abstract.} Starting with $1/N$, add consecutive unit fractions until the sum first reaches or passes one. Can the same number of distinct unit fractions with denominators at least $N$ give exactly one? We prove that this happens precisely at $N=1,2,3$. For large $N$ even one extra term is insufficient. We also prove a separation estimate for sums of harmonic intervals. It forces every short representation to break into an unbounded number of runs. The divergence question of Erdős remains open.
 
 \section{1\quad The first two lengths}
 
@@ -27,18 +27,15 @@ Let $H_0=0$ and $H_j=\sum_{i=1}^j1/i$. For an integer $N\ge1$ put
 \]
 where $S$ runs through finite sets of integers at least $N$ with $\sum_{s\in S}1/s=1$. The sum of the $h-1$ largest eligible fractions is less than one, so $k\ge h$.
 
-\thm{Theorem 1}We have $k=h$ if and only if $N\in\{1,2,3\}$. For all sufficiently large $N$, we have $k=h+1$ precisely when
-\begin{equation}\label{crit}
-  1-H_{b-1}+H_{N-1}=\frac1y+\frac1Y,\qquad y,Y\in\NN,\quad 0<y<Y .
-\end{equation}
-Every representation of length $h+1$ at such a start is $\{N,\ldots,b-1,y,Y\}$, with $y>\exp(b/60)$. In particular,
+\thm{Theorem 1}We have $k=h$ if and only if $N\in\{1,2,3\}$. For all sufficiently large $N$,
 \[
-                 k\ \ge\ (\e-1)N+\frac{5-\e}{2}-O(N^{-1}).
+                     k\ \ge\ h+2\ >\ (\e-1)N+\frac{5-\e}{2}.
 \]
+For every fixed $C\ge1$ the number of maximal runs of consecutive integers in $S$ tends to infinity with $N$, uniformly over $|S|\le N^C$.
 
-\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{Erdős and Graham, p.~35}, ask whether $k-(\e-1)N$ tends to infinity. The theorem rules out a single length for every $N\ge4$. For the next length it gives a characterization. We cannot exclude infinitely many instances of \eqref{crit}.
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{Erdős and Graham, p.~35}, ask whether $k-(\e-1)N$ tends to infinity. Since $h=(\e-1)N+O(1)$, one must rule out every fixed excess over $h$. The first unresolved length here is $h+2$. Section~15 shows how widely separated the changes in any such example must be.
 
-\subhead{First start beyond equality}For $N=4$ the first crossing ends at $b=10$. The seven-term lower bound is unattainable. Eight terms work, for example $4,5,6,7,8,10,70,840$. This list skips $9$. The forced prefix at length $h+1$ requires the large-$N$ qualification.
+\subhead{First start beyond equality}For $N=4$ the first crossing ends at $b=10$. The seven-term lower bound is unattainable. Eight terms work, for example $4,5,6,7,8,10,70,840$. The eventual bound $h+2$ needs its qualification.
 
 \newpage
 \section{2\quad How a linear form detects a second large term}
@@ -122,9 +119,14 @@ For every shortest representation the known bound $c=O(\log N)$ suffices for The
 \]
 This complements earlier estimates for the \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/12873}{largest denominator}.
 
-\subhead{Completing Theorem 1}If $c=1$ the cutoff leaves precisely $y,Y$. After deleting both, the other $h-1$ have sum at least $1-2\exp(-b/60)$. Any departure from the consecutive prefix loses at least $1/(b-1)-1/b$ from its sum, already below one. This forces the prefix. Conversely \eqref{crit} gives $1/y,1/Y<1/b$, so both denominators can be appended.
+\subhead{Excluding the second length}Sections~10--14 give a number $T>0$ with
+\begin{equation}\label{crit}
+                         1-H_{b-1}+H_{N-1}>b^{-T}
+\end{equation}
+for large $N$. If $c=1$, deleting $y,Y$ leaves $h-1$ terms. Their sum is at most $H_{b-1}-H_{N-1}$, yet it exceeds $1-2\exp(-b/60)$, a contradiction. Equivalently, cut at $U=b^{\ceil T+1}$ in Section~3 to force two terms greater than $U$ and use $2/U<b^{-T}$.
 
-For $c\ge2$ the midpoint estimate $H_m=\log(m+1/2)+\gamma+O(m^{-2})$ gives $b+1/2\ge\e(N-1/2)-O(1/N)$. For $c=1$ the exponentially small deficit gives $b-1/2=\e(N-1/2)+O(1/N)$. Substitution in $k=b-N+1+c$ gives the same lower bound in both cases when $S$ minimizes length.\proofend
+Alternatively the bound of \href{https://itsdavis.com/solved-conjectures/results/erdos-288-harmonic-intervals/proof/}{Davis and Codex} at target one, $\theta=7/8$ and $\sigma=2/15$, exceeds $2\exp(-b/60)$ eventually, which suffices for the first argument. By strict convexity $1\le H_b-H_{N-1}<\log((b+1/2)/(N-1/2))$. Thus $h>(\e-1)(N-1/2)$, proving the displayed lower bound in Theorem~1.
+
 
 \newpage
 \section{5\quad The linear form for one harmonic block}
@@ -188,7 +190,7 @@ $w$ & $2/7$ & $3/7$ & $2/3$ & $2/3$ & $1$ & $1/3$\\
 \end{center}
 An overlap contributes twice. All endpoints are between $a/4096$ and $5a$. The sum of the 24575 widths divided by $a$ lies in $(2.7931507,2.7931508)$ by rational arithmetic. The aggregate error in $\log G$ is at most $245750\cdot10^{-12}a$, so $\log G>2.79315a$.
 
-\subhead{Divisibility input}We invoke the exact block congruences (6) and the large-prime calculation of \href{https://github.com/AOZHIER/erdos-288-log-bounds/blob/2af1d229dc9353fd72b760e8e4c71d72b485d28a/manuscript/singleton-linear-form.md}{Yuan and Gao, Sections~3--6}. Here $p>\max(10^{10},\sqrt{a+b})$. Extending $j$ past $31$ is valid since their reductions (7) and (9) allow every upper quotient and any nonnegative lower quotient. The \href{\repo/blob/v1.0.0/review/constants.py}{corner checks} verify their residue comparisons with the new margin for each $r$. If $p$ occurs $s$ times, each $C_i$ is divisible by $p^{s-1}$, and the sum in each block $\fl{i/p}=\mathrm{const}$ on each side is divisible by $p^s$. This gives $p^s\mid Q$. For $p\le3a$ use $pH_i\equiv H_{\fl{i/p}}\pmod p$ within each block and $p\mid D$ to obtain $p^s\mid DP$.
+\subhead{Divisibility input}We invoke the exact block congruences (6) and the large-prime calculation of \href{https://github.com/AOZHIER/erdos-288-log-bounds/blob/2af1d229dc9353fd72b760e8e4c71d72b485d28a/manuscript/singleton-linear-form.md}{Yuan and Gao, Sections~3--6}. Here $p>\max(10^{10},\sqrt{a+b})$. Extending $j$ past $31$ is valid since their reductions (7) and (9) allow every upper quotient and any nonnegative lower quotient. The \href{\repo/blob/v1.1.0/review/constants.py}{corner checks} verify their residue comparisons with the new margin for each $r$. If $p$ occurs $s$ times, each $C_i$ is divisible by $p^{s-1}$, and the sum in each block $\fl{i/p}=\mathrm{const}$ on each side is divisible by $p^s$. This gives $p^s\mid Q$. For $p\le3a$ use $pH_i\equiv H_{\fl{i/p}}\pmod p$ within each block and $p\mid D$ to obtain $p^s\mid DP$.
 
 \subhead{Additional row}For V write $u=a\bmod p$, $v=7u+r-2p$, $z=4u+r-1-p$ and $e'=u+r-1$. These are the residues of $a,b,b-3a-1,g$. Here $v<z<e'$. If $C_i$ is nonzero modulo $p$, Lucas applied to $\binom bi$ gives $i\bmod p\le v$. Then the top low digit $z-(i\bmod p)$ in the last binomial is less than $e'$, a contradiction. Thus $p\mid C_i$ throughout. Since $j\ge1$ we have $p\le3a$.
 
@@ -257,7 +259,7 @@ By Legendre's criterion the reduced fraction $p/q=m/n$ is an upper convergent of
  \fl{\sqrt{\frac{391732B}{10^6 z}}},\qquad
  \fl{\sqrt{\frac{391735B}{10^6 z}}}
 \]
-coincide. Thus no $g$ can work. The \href{\repo/blob/v1.0.0/review/finite.py}{certificate} computes $p,q$ directly, checks the signed numerator against the Euclidean remainder in absolute value and uses only integer square roots.
+coincide. Thus no $g$ can work. The \href{\repo/blob/v1.1.0/review/finite.py}{certificate} computes $p,q$ directly, checks the signed numerator against the Euclidean remainder in absolute value and uses only integer square roots.
 
 \subhead{Small starts}For $4\le N\le100000$ we implement the two filters of \br. Enclose each reciprocal between $\fl{2^{112}/j}/2^{112}$ and that value plus $2^{-112}$. Check the crossing using both sides. If the largest denominator is $Y$, then $Y\le1/(1-H_{b-1}+H_{N-1})$. Round the shortfall down for an integer ceiling $L$ on $Y$. Put $\Delta=H_b-H_{N-1}-1$. Use its upper bound to bound $t$ via $t(t-1)\le2b^2\Delta$.
 
@@ -266,18 +268,138 @@ For $b\ge16$ at least $\pi(b)-\pi(b/2)-2t$ band primes must divide $Y$ by Sectio
 Only $N=4,5,6,7,10,11,14$ remain. Enumerate increasing lists through $L$ using a common denominator. At a node with $j$ terms left and next denominator $i$, cut if the sum of the $j$ consecutive reciprocals from $i$ falls short. Test the final term by divisibility. The searches visit $43,9,31,188,390,3629,5509$ nodes respectively and find no solution. At $N=1,2,3$ the lists $(1)$, $(2,3,6)$ and $(3,4,5,6,20)$ give equality.\proofend
 
 \newpage
-\section{10\quad Consequences, sources and checks}
+\section{10\quad Several intervals and local changes}
 
-\subhead{Counting cutoffs}For $N$ large, Theorem~1 forces two denominators above $N^3$ in every representation of length $h+1$. Thus \href{https://github.com/queelius/lefttosolve-ledger/blob/47b9e87267f7aa4434a47ee6599552e7c37f7a49/evidence/erdos295/README.md}{Towell, Theorem~2}, gives the following consequence of his preprint, writing $L_j$ for $j$ iterations of the natural log:
+We now prove the separation used in Section~4 in a more general setting. For the one-interval case there is a stronger result of \href{https://itsdavis.com/}{Cinna Davis} and OpenAI Codex. Their \href{https://itsdavis.com/solved-conjectures/results/erdos-288-harmonic-intervals/proof/}{proof for Problem 288} uses many endpoint monomials, an optimization over subspaces and a Wronskian. We use those ideas with a different expansion. Several endpoints may satisfy exact polynomial relations, which we will allow throughout.
+
+\thm{Theorem 4}Fix an integer $K\ge1$ and real numbers $0<\alpha\le1\le C$. There exist $\delta,T>0$ such that, for all sufficiently large $b$, a sum $S_*$ of at most $K$ expressions of the following two kinds satisfies
 \[
-           \#\{N\le X:k(N)\le h(N)+1\}
-              \ \le\ \frac{L_4(X)}{\log 2}+O(1).
+                               |S_*-1|>b^{-T}.
 \]
-This is an application of his \href{https://github.com/queelius/lefttosolve-ledger/blob/47b9e87267f7aa4434a47ee6599552e7c37f7a49/evidence/erdos314/periodic.md}{gap theorem}. The weaker $O(L_3(X))$ follows from the \href{https://github.com/oakplank/mathematics/blob/0a131c500412d1ffd0878d2a0f374f0c3261b808/erdos/295/harmonic-crossing/proof.md}{harmonic-sum corollary of Branch and Codex} and \eqref{crit}. Neither counting result is needed for Theorems~1 and~3.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item A signed interval $\pm(H_p-H_q)$, with integers $b^\alpha\le q\le p\le b^C$.
+\item A sum of at most $b^\delta$ terms $\pm1/(x+d)$, where the integer $x$ is fixed within this expression, $b^\alpha\le x\le b^C$, the offsets $d$ are integers of absolute value at most $b^\delta$, and the signs may vary.
+\end{itemize}
 
-\subhead{Earlier results}The \href{https://github.com/1337isnot1337/solved-conjectures/blob/0f68c661018a35056d4789f3af45be8bfa3464df/results/erdos-295-unit-fraction-length/short-intervals.md}{short-interval argument of Davis and Codex} and \two{} give power bounds for the first two lengths together. The \href{https://github.com/oakplank/mathematics/blob/0fa3675bbfed2e9a782a3db31e9aafd4e8479165/erdos/295/harmonic-crossing/saturation-range.md}{finite certificate of Branch} and \two{} exclude the first length to very large cutoffs. The \href{https://sciscape.io/p/58ef1669ce49a16d35bd2972a056a7f5f607a172d01fd6fc2ff3cdde77ca3b0a}{Wang campaign} also reports a criterion via the deficit numerator and a \href{https://sciscape.io/p/689db6f734e3d650baaa2e60f7931df18a953b5d7fd691fc284a308382b63649}{tail numerator bound} under hypotheses on the number of large terms. We use none of these claims from that campaign. Our main addition is the rational perturbation in Lemma~2 and its use to force two large denominators at every sufficiently large cutoff. The explicit estimates and finite check close the first-length classification.
+In particular the theorem applies to $H_{b-1}-H_{N-1}$ with $\alpha=1/2$. This gives \eqref{crit} since $N-1\sim b/\e$ and the crossing is minimal.
 
-\subhead{Dependency record}The essential arithmetic input is from Ao Yuan and Qikai Gao, \href{https://github.com/AOZHIER/erdos-288-log-bounds/blob/2af1d229dc9353fd72b760e8e4c71d72b485d28a/manuscript/singleton-linear-form.md}{singleton linear form for Erdős 288}, 19 December 2026, revision \texttt{2af1d22}. The congruences are cited results of that manuscript. The numerical estimates use D.~R.~Johnston and A.~Yang, \href{https://arxiv.org/pdf/2204.01980v2}{\emph{Some explicit estimates for the error term in the prime number theorem}}. Our \href{\repo/tree/v1.0.0/lean}{Lean files} prove the signed transfer assuming the denominator and linear-form estimates, the edit bounds, and the exclusion for a given start under the resulting numerical hypotheses. The prime estimates, the construction of the linear form and the continued-fraction argument are written mathematics. The \href{\repo/tree/v1.0.0/review}{Python checks} use exact arithmetic. There is no claim of a fully formal proof of Theorem~1.
+\subhead{Setup}Fix the types and signs of the intervals. List all their endpoint slots and the centers of the other expressions as $X_1,\ldots,X_k$, using a separate slot even for repeated values. We can assume $1\le k\le2K$. Write $B=\log b$ and set
+\[
+ W=(\ceil{40Ck/\alpha}+7)^k,\quad D=100W,\quad A=CkD,\quad
+ R=\ceil{40A/\alpha},\quad T=12A .
+\]
+Our proof uses only fixed dimensions. All constants implicit in $O$ may depend on $K,C,\alpha,D$ but will be independent of the input and of the large constant $M$ below. We may take the smallest $\delta$ and largest $T$ over the finitely many choices of slots.
 
-\subhead{Contributions}Juan Soriano (@juankysoriano) initiated and leads the project. OpenAI Codex (GPT-6) developed and wrote the mathematics, proof files, tests and paper. Separate Codex work contributed to the proofs and internal review. No human verification, outside endorsement or priority ruling is implied. Corrections and dated references are welcome via the \href{\repo}{project repository}.
+\subhead{Plan}For integer monomials $X^\nu=\prod_i X_i^{\nu_i}$ we seek expansions of $\e^{-\lambda}X^\nu$ for $0\le\lambda\le D$ in one common list of real numbers. There will be many more inputs than output coordinates. We choose the monomials so that an exact relation with sufficiently small integer coefficients is impossible.
+
+\newpage
+\section{11\quad Choosing the monomials}
+
+The height used below is logarithmic. For a rational number in lowest terms it is the log of the larger of the absolute numerator and positive denominator. For a vector or matrix use the largest entry height.
+
+Let $\mathcal B=\{0,\ldots,D\}^k$ and $J=(D+1)^k$. Fix a sufficiently large $M>1$. For each of the $J+1$ thresholds
+\[
+                   h_i=B M^{i-J-2},\qquad 0\le i\le J,
+\]
+take the rational span of all integer relations of height at most $h_i$ among the $J$ values $X^\nu$, $\nu\in\mathcal B$. These nested spaces have dimension at most $J-1$, so some two consecutive spaces coincide. Write $h'=h_i$ for the lower threshold of such a pair.
+
+Take a basis of the first space from the defining relations. Select an invertible square minor of full row rank, and let $\mathcal B_0$ consist of the remaining column indices. Write $s=|\mathcal B_0|\ge1$. Cramer's rule gives two facts.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Every $X^\nu$, $\nu\in\mathcal B$, is a linear combination of the selected $s$ values with rational coefficients of height $O(h')$.
+\item There is no nonzero integer relation of height at most $Mh'$ among those $s$ values. Extended by zero on the pivot columns it would lie in the first space and vanish on its invertible minor.
+\end{enumerate}
+
+\subhead{Expansion at infinity}Assume $|S_*-1|\le b^{-12A}$. Choose $\delta<\alpha/4$ with $\delta B\le h_0$. With $Z$ the product of $(p/q)^{\pm1}$ over the signed intervals, we have
+\[
+ S_*=\log Z+V+O(b^{-10A}),\qquad
+ V=\sum_{i=1}^{k}\sum_{j=1}^R c_{ij} X_i^{-j}.
+\]
+For each interval use the Euler--Maclaurin expansion of $H_x-\log x-\gamma$ through degree $R$, starting with $1/(2x)-1/(12x^2)$ and with remainder $O(x^{-R-1})$. For a center, $c_{ij}$ is the signed sum of $(-d)^{j-1}$ over the offsets. The geometric remainder for the whole group is $O(b^{-(\alpha-\delta)(R+1)})$.
+
+Thus $|c_{ij}|=O(b^{j\delta})$ and the coefficients have height $O(h')$. We get $V=O(b^{-\alpha/2})$, and $Z$ and $1/Z$ are bounded.
+
+\newpage
+\section{12\quad The linear maps}
+
+For $0\le\lambda\le D$ and $\nu\in\mathcal B_0$, the preceding estimates give
+\[
+ \e^{-\lambda} X^\nu=X^\nu Z^{-\lambda}
+             \sum_{\ell=0}^R\frac{(-\lambda V)^\ell}{\ell!}+O(b^{-8A}).
+\]
+Discard all products of inverse degree greater than $R$ in $V^\ell$. A product of inverse degree $j$ is $O(b^{-j(\alpha-\delta)})$, there are only a fixed number of terms and $X^\nu\le b^A$. The error still has the stated bound. This direct expansion does not require the inversion of a change of variable.
+
+All remaining Laurent exponents lie in $[-R-D,2D]^k$. Tile the integer lattice with translates of $\mathcal B$ by multiples of $D+1$ in each coordinate. At most $W$ translates meet this range. In each, apply fact~1 of Section~11 after taking out the common monomial of the translation. This gives a list $(Y_j)_{j=1}^r$ of at most $Ws$ values, each at most $b^{3A}$ since all exponents are at most $3D$. We keep distinct slots even if the values coincide.
+
+There are now rational $r\times s$ matrices $C_\lambda$ of height $O(h')$ with
+\begin{equation}\label{maps}
+      \e^{-\lambda} X^\nu=\sum_{j=1}^r C_\lambda[j,\nu]Y_j+O(b^{-8A}).
+\end{equation}
+Each is injective. Otherwise minors give a nonzero integer kernel vector of height $O(h')$. Pairing \eqref{maps} with this vector gives an integer combination of the selected monomials with absolute value below one since $h'\le B/M^2$ and $M$ is sufficiently large. It would vanish, contradicting fact~2.
+
+\subhead{A second choice of threshold}For rational subspaces $U_\lambda\subseteq\mathbb Q^s$, not all zero, consider the ratio
+\[
+                   \rho=\frac{\sum_\lambda\dim U_\lambda}
+                                     {\dim\sum_\lambda C_\lambda U_\lambda}.
+\]
+Maximize this ratio over tuples with a basis of integer vectors of height at most $t$ for each space. For $t\ge0$ the maximum is at least $(D+1)/W\ge100$ by taking full spaces. It is at most $D+1$ by injectivity. This nondecreasing function of $t$ takes at most $P=((D+1)J)^2$ values by the bounds on both dimensions.
+
+Take $t$ among $h',Lh',\ldots,L^{P-1}h'$, with a large fixed $L$ chosen in Section~13. For some such $t$ the maxima at $t$ and $Lt$ agree. Choose a maximizing tuple at $t$ and keep its integer bases. Denote the numerator by $d_0$ and its ratio by $\rho$.
+
+\newpage
+\section{13\quad Auxiliary functions and the integer test}
+
+Set $n=\fl{AB/\log B}$, $\eta=1/(8d_0)$ and $u=\fl{(1-\eta)\rho n}$. Choose vectors $A_\lambda(z)$ of polynomials $\sum_{i=0}^n a_i z^i/i!$ whose coefficient vectors are in $U_\lambda$, so that
+\[
+                    F(z)=\sum_{\lambda=0}^D \e^{\lambda z}C_\lambda A_\lambda(z)
+\]
+vanishes to order at least $u$ at zero. In the chosen bases the $d_0(n+1)$ unknowns satisfy at most $ud_0/\rho$ independent equations. Their entries use $\binom vi\lambda^{v-i}$ for $i\le v<u$ and the fixed number of basis and matrix entries. Clearing their denominators gives height $O(t+n)=O(t)$ since $n=o(h_0)$ for fixed $M$.
+
+There is a nonzero solution with integer coefficient vectors of height at most $C_1 t$. Indeed an integer matrix of rank $a\le(1-\eta)d$ with $d$ columns and entries bounded by $H$ maps $\{0,\ldots,Q\}^d$ to at most $(2dHQ+1)^a$ values on independent rows. Choose $\log Q$ a sufficiently large multiple of $\eta^{-1}\log(2dH)$ and subtract two inputs. The bound includes multiplication by our bases. Its constant $C_1$ is uniform in $L,M$, since $d_0\le(D+1)J$. Take $L>C_1+1$, then $M$ sufficiently large compared with $L^P$ and all fixed constants above.
+
+Let $V_\lambda$ span the actual coefficient vectors. They admit integer bases of height at most $Lt$. Put $l=\sum\dim V_\lambda$. The scalar functions $\e^{\lambda z}A_{\lambda,\nu}(z)$ span dimension $l$ because exponentials of different real frequencies are independent over polynomials by growth on the real axis. By the same reasoning, the components of $F$ span dimension $\dim\sum C_\lambda V_\lambda\ge l/\rho$ by the choice of $t$. Ranks are unchanged over $\mathbb C$.
+
+The Wronskian of a basis chosen among the scalar functions is an exponential times a nonzero polynomial of degree at most $ln$. For nonvanishing, change basis to distinct orders at zero. The first possible coefficient is a nonzero Vandermonde times leading coefficients. Incorporating independent components of $F$ into a basis uses at least $(l/\rho)(u-l+1)$ orders at zero. Thus the order at one is at most $ln-(l/\rho)(u-l+1)\le n/8+O(1)$. Differentiating the determinant through that order gives a nonsingular set of derivative rows with indices at most $n/8+l+O(1)\le n$.
+
+\newpage
+\section{14\quad Pairing and applications}
+
+For $\partial=\dd/\dd z$ and $0\le v\le n$, form the integers
+\[
+       I_v=n!\sum_{\lambda,\nu}X^\nu(\partial+\lambda)^v A_{\lambda,\nu}(1).
+\]
+By \eqref{maps}, replacing $X^\nu$ by $\e^\lambda$ times the right hand side gives
+\[
+  I_v=n!\sum_{j=1}^r Y_j F_j^{(v)}(1)
+                  +O\big(b^{-8A}n!\exp(C_1t+O(n))\big).
+\]
+The error tends to zero since $\log(n!)=(A+o(1))B$ and $C_1t\le L^P B/M^2<B$. The derivative of order $w$ at zero of a scalar function from Section~13 is at most $\exp(C_1t)(D+1)^w$ in absolute value by the binomial theorem. Including $C_\lambda$ costs $\exp(O(h'))$. Hence, by Taylor expansion and $u-v\ge80n$,
+\[
+ |F_j^{(v)}(1)|\le \frac{\exp(C_1t+O(h'+n))}{(u-v)!}.
+\]
+Indeed the successive terms in the majorant starting at $u-v$ have ratio at most $1/2$. This gives $I_v=o(1)$ uniformly, as $\log((80n)!)=(80A+o(1))B$ and $|Y_j|\le b^{3A}$.
+
+Thus all $I_v$ vanish. The derivatives through $n$ at one of
+\[
+      \sum_{\lambda,\nu}\e^{-\lambda}X^\nu \e^{\lambda z} A_{\lambda,\nu}(z)
+\]
+are $I_v/n!$. The last paragraph of Section~13 now makes the function identically zero. Separate the frequencies and take a nonzero coefficient vector at one of them. This gives an integer relation of height at most $C_1t<Mh'$, contradicting fact~2 of Section~11. This proves Theorem~4.\proofend
+
+\subhead{Runs}Suppose $|S|\le N^C$ and $S$ has at most $K$ runs. Starting at $C_0=C+1$, choose $C_{j+1}>C_j+C+T_j+1$ for $0\le j\le K$, where $T_j$ comes from Theorem~4 with $K,1/2,C_j+1$. Some window $(b^{C_j},b^{C_{j+1}}]$ contains no start of a run. Every run meeting $[N,b^{C_j}]$ has length at most $b^C$, so its upper endpoint is at most $b^{C_j+1}$. Each lower endpoint minus one is at least $N-1>b^{1/2}$. The remaining terms have sum at most $b^{C-C_{j+1}}$. This contradicts separation for the retained runs and proves Theorem~1.\proofend
+
+\subhead{A sharper tail estimate}Under the hypotheses of Theorem~3, choose $U=b^{\ceil T+2}$ with $T$ from \eqref{crit}. There are at most $c$ terms above $U$. Deleting $c+1$ would leave $h-1$ terms of sum greater than $1-(c+1)/U$, contradicting \eqref{crit}. Now use this cutoff in the proof for $y$ in Section~4. The product for all edits through $U$ is still $\exp(o(b))$. Hence $(c-1)\log y\ge .017b-o(b)$.
+
+\newpage
+\section{15\quad Local changes, sources and checks}
+
+\subhead{Spread of the changes}Fix $K,c_0$. For $|S|\le h+c_0$, the omissions and insertions from Section~3 cannot all lie in $K$ windows of radius $b^\epsilon$, for some $\epsilon>0$ depending only on $K,c_0$, once $N$ is large. In fact this holds for the changes through $b^2$ alone.
+
+By Section~4 there are at most $c_0+1$ sites above $b^2$. Start at $C_0=2$ and take $C_{j+1}> C_j+T_j+2$ for $0\le j\le c_0+1$, using Theorem~4 with $1+K+c_0+1$ expressions, $\alpha=1/2$ and $C=C_j$. Take $0<\epsilon<\min_j\delta_j$ for the resulting exponents $\delta_j$. Some $(b^{C_j},b^{C_{j+1}}]$ is empty of sites. The sum through $b^{C_j}$ is a harmonic interval plus at most $K$ groups of signed changes and at most $c_0+1$ single fractions. Use one changed site as center for each nonempty group, assigning overlaps just once. Both the counts and the offsets are at most $2b^\epsilon+1\le b^{\delta_j}$. The missing mass is at most $(c_0+1)b^{-C_{j+1}}$, contradicting Theorem~4.
+
+\subhead{Earlier results}The \href{https://github.com/1337isnot1337/solved-conjectures/blob/0f68c661018a35056d4789f3af45be8bfa3464df/results/erdos-295-unit-fraction-length/short-intervals.md}{short-interval argument of Davis and Codex} and \two{} give power bounds for the first two lengths together. The \href{https://github.com/oakplank/mathematics/blob/0fa3675bbfed2e9a782a3db31e9aafd4e8479165/erdos/295/harmonic-crossing/saturation-range.md}{finite certificate of Branch} and \two{} exclude the first length to very large cutoffs. The \href{https://sciscape.io/p/58ef1669ce49a16d35bd2972a056a7f5f607a172d01fd6fc2ff3cdde77ca3b0a}{Wang campaign} reports a criterion via the deficit numerator and a \href{https://sciscape.io/p/689db6f734e3d650baaa2e60f7931df18a953b5d7fd691fc284a308382b63649}{tail numerator bound} under hypotheses on the number of large terms. Section~4 of this revision replaces our earlier counting deduction from \two{} by an eventual exclusion.
+
+\subhead{Dependencies}Lemma~2 uses the congruences of \href{https://github.com/AOZHIER/erdos-288-log-bounds/blob/2af1d229dc9353fd72b760e8e4c71d72b485d28a/manuscript/singleton-linear-form.md}{Ao Yuan and Qikai Gao}, 19 December 2026, revision \texttt{2af1d22}, and prime estimates of \href{https://arxiv.org/pdf/2204.01980v2}{Johnston and Yang}. Sections~10--14 adapt the \href{https://github.com/1337isnot1337/solved-conjectures/blob/ef49945101a7e91b496bac3b8f2c3a7fcce35771/results/erdos-288-harmonic-intervals/proof.md}{separation method of Davis and OpenAI Codex}, 12 December 2026. Their \href{https://github.com/1337isnot1337/solved-conjectures/blob/ef49945101a7e91b496bac3b8f2c3a7fcce35771/results/erdos-288-harmonic-intervals/audit.md}{audit} also credits the \href{https://github.com/1337isnot1337/solved-conjectures/issues/1132\#issuecomment-7651133698}{earlier fixed-total argument}. The two height thresholds let us handle relations among several endpoints without a separate transcendence estimate. Our \href{\repo/tree/v1.1.0/lean}{Lean files} prove the transfer and the exclusions for a given start under the stated numerical inputs. The \href{\repo/tree/v1.1.0/review}{Python checks} use exact arithmetic. The analytic proofs, Theorem~4 and the justification of the finite reductions are written arguments.
+
+\subhead{Contributions}Juan Soriano (@juankysoriano) initiated and leads the project. OpenAI Codex (GPT-6) developed and wrote the mathematics, proof files, tests and paper. Separate Codex work contributed to the proofs and internal review. No human verification, outside endorsement or priority ruling is implied.
 \end{document}

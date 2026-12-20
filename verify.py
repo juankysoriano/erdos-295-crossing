@@ -28,6 +28,10 @@ AUDITS = {
             "signed_transfer",
             "form_transfer",
             "exclude_via_form",
+            "prefix_bound",
+            "after_removing",
+            "two_extra",
+            "exclude_second",
         ]
     }
 }
@@ -77,6 +81,12 @@ def controls():
             "(lo : |(u : ℝ)| * C / P < (u : ℝ)*H - v)",
             "(lo : |(u : ℝ)| * C / P ≤ (u : ℝ)*H - v)",
             "allowing zero in the strict lower endpoint",
+        ),
+        (
+            "Second",
+            "(Icc N b).card + 2 ≤ S.card := by",
+            "(Icc N b).card + 3 ≤ S.card := by",
+            "inferring a third extra term from the same deficit",
         ),
     ]
     checked = set()

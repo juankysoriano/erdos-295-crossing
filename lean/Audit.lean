@@ -1,4 +1,4 @@
-import Linear
+import Second
 
 /-! Axiom audit for the finite arithmetic argument. -/
 
@@ -16,3 +16,7 @@ import Linear
 #print axioms Crossing.signed_transfer
 #print axioms Crossing.form_transfer
 #print axioms Crossing.exclude_via_form
+#print axioms Crossing.prefix_bound
+#print axioms Crossing.after_removing
+#print axioms Crossing.two_extra
+#print axioms Crossing.exclude_second
