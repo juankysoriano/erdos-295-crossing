@@ -1,0 +1,283 @@
+% CC BY 4.0. Contributions and sources are on the final page.
+\input{layout.tex}
+\newcommand{\shortname}{The first harmonic crossing}
+\hypersetup{pdftitle={The first harmonic crossing in short Egyptian fractions},
+pdfsubject={Exact equality classification and two large denominators for Erdős Problem 295}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\yg}{\href{https://github.com/AOZHIER/erdos-288-log-bounds/blob/2af1d229dc9353fd72b760e8e4c71d72b485d28a/manuscript/singleton-linear-form.md}{Yuan and Gao}}
+\newcommand{\br}{\href{https://github.com/oakplank/mathematics/blob/0fa3675bbfed2e9a782a3db31e9aafd4e8479165/erdos/295/harmonic-crossing/saturation-range.md}{Branch}}
+\newcommand{\two}{\href{https://github.com/queelius/lefttosolve-ledger/blob/47b9e87267f7aa4434a47ee6599552e7c37f7a49/evidence/erdos295/README.md}{Towell}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\ex}{\mathrm{e}}
+\begin{document}
+\startpaper{NUMBER THEORY}{The first harmonic crossing\\in short Egyptian fractions}
+
+\textbf{Abstract.} Starting with $1/N$, add consecutive unit fractions until the sum first reaches or exceeds one. Can the same number of distinct unit fractions with denominators at least $N$ give exactly one? We prove that this happens precisely at $N=1,2,3$. With one more term, every sufficiently late solution consists of the consecutive prefix up to the crossing, excluding the last fraction, followed by two exponentially small fractions. We use a linear form of \yg{} for a different problem, together with a finite argument of \br. The divergence question of Erdős remains open.
+
+\section{1\quad The first two lengths}
+
+Let $H_0=0$ and $H_j=\sum_{i=1}^j1/i$. For an integer $N\ge1$ put
+\[
+ b=\min\{j\ge N:H_j-H_{N-1}\ge1\},\quad h=b-N+1,\quad
+ k=\min_S |S|,
+\]
+where $S$ runs through finite sets of integers at least $N$ with $\sum_{s\in S}1/s=1$. The sum of the $h-1$ largest eligible fractions is less than one, so $k\ge h$.
+
+\thm{Theorem 1}We have $k=h$ if and only if $N\in\{1,2,3\}$. For all sufficiently large $N$, we have $k=h+1$ precisely when
+\begin{equation}\label{crit}
+  1-H_{b-1}+H_{N-1}=\frac1y+\frac1Y,\qquad y,Y\in\NN,\quad 0<y<Y .
+\end{equation}
+Every representation of length $h+1$ at such a start is $\{N,\ldots,b-1,y,Y\}$, with $y>\exp(b/60)$. In particular,
+\[
+                 k\ \ge\ (\e-1)N+\frac{5-\e}{2}-O(N^{-1}).
+\]
+
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{Erdős and Graham, p.~35}, ask whether $k-(\e-1)N$ tends to infinity. The theorem rules out a single length for every $N\ge4$. For the next length it gives a characterization. We cannot exclude infinitely many instances of \eqref{crit}.
+
+\subhead{First start beyond equality}For $N=4$ the first crossing ends at $b=10$. The seven-term lower bound is unattainable. Eight terms work, for example $4,5,6,7,8,10,70,840$. This list skips $9$. The forced prefix at length $h+1$ requires the large-$N$ qualification.
+
+\newpage
+\section{2\quad How a linear form detects a second large term}
+
+Write $\den r$ for the least positive integer clearing a rational $r$. We use $\den 0=1$. In this section $b$ can be any integer at least $\exp(10000)$ and $a=\fl{b/7}$. Let $0\le x\le3a$ be an integer and $H=H_b-H_x$.
+
+\thm{Lemma 2}Let $A$ be an integer, $d$ a positive integer and $L=\den(H+A/d)$. Then
+\begin{equation}\label{edit}
+       L\max(1,|A|)>\exp(.017b).
+\end{equation}
+
+\textit{Proof.} First $\den H>\exp(.9989b)$. For every prime $b/1000<p\le b$, put $i=\fl{x/p}$ and $j=\fl{b/p}$. We have $0\le i<j\le1000$. Indeed either $p>b/2>x$ or $jp>b-p\ge b/2>x$. Since $p^2>b$,
+\[
+             p H\equiv H_j-H_i\not\equiv0\pmod p.
+\]
+To see nonvanishing, the positive numerator on clearing by $1000!$ is at most $1000^{1001}<\exp(7007)<p$. Hence all these primes divide $\den H$. Their log sum exceeds $.9989b$ by the explicit estimates in Section~6.
+
+The intermediate estimates of \yg{}, made effective in Sections~5--7, give integers $u,v$ and a positive $\xi$ satisfying
+\begin{equation}\label{small}
+       \xi=uH-v<\exp(-.1191a),\qquad |u|/\xi<\exp(6.87a).
+\end{equation}
+Suppose \eqref{edit} fails. Since $Ld$ clears $H$, we have $Ld>\exp(.9989b)$. Therefore $|A|/d=L|A|/(Ld)\le\exp(-.9819b)$ and
+\[
+  \frac{|uA/d|}{\xi}<\exp(6.87a-.9819b)\le\exp(-.0033a).
+\]
+But $J=L(\xi+uA/d)=uL(H+A/d)-Lv$ is an integer and
+\[
+                0<J<2L\xi<2\exp(.102-.0001a)<1 .
+\]
+This proves \eqref{edit}.\proofend
+
+\subhead{Why the intermediate estimates matter}A lower bound for distance to an integer does not directly apply when omissions and insertions leave a rational correction. The product $L|A|$ controls the perturbation, and $L$ alone controls the final clearing of denominators. For $A=0$ or $1$ we get $L>\exp(.017b)$. These two numerators suffice for the first length.
+
+\newpage
+\section{3\quad An arbitrary short representation}
+
+Return to the first crossing at $N$. Integral comparison gives $b=\e N+O(1)$ and, for $N>1$, $b\ge\e(N-1)$. Thus $x=N-1\le 3\fl{b/7}$ for large $N$. Write $I_0=\{N,\ldots,b\}$ and suppose $|S|=h+c$. Use the omissions $E=I_0\setminus S$ and insertions $F=S\setminus I_0$. Their sizes are $t$ and $t+c$. The standard loss calculation of \href{https://github.com/tienxion/ai-erdos/blob/f617fef443d3cdd94d23243f664d4c3b4d990881/erdos295_reviewed_lower_bounds.pdf}{tienxion} and \br{} is
+\begin{equation}\label{charge}
+ \sum_{j\in E}\left(\frac1j-\frac1b\right)
+ +\sum_{j\in F}\left(\frac1b-\frac1j\right)
+       = H_b-H_{N-1}-1+\frac cb < \frac{c+1}{b}.
+\end{equation}
+Every term is nonnegative. Omissions cost at least $(b-j)/b^2$ each, whence $t(t-1)<2b(c+1)$. For $U\ge b$ set
+\[
+              R_U=\sum_{\substack{j\in S\\j>U}}\frac1j=\frac{A_U}{d_U}
+\]
+in lowest terms. With $H=H_b-H_{N-1}$ the exact identity
+\[
+ H+R_U=1+\sum_{j\in E}\frac1j-\sum_{\substack{j\in F\\j\le U}}\frac1j
+\]
+shows that $\den(H+R_U)$ divides the product of those edited denominators on the right. Consequently whenever this product is at most $\exp(.017b)$, Lemma~2 gives $A_U>1$. In particular there are at least two terms above $U$.
+
+\subhead{Excluding the first length}Suppose $N\ge\exp(10000)$ and $c=0$. Take $U=2b$. The product is bounded by
+\[
+           (2b)^{2t}\le (2b)^{2+2\sqrt{2b}}<\exp(.017b).
+\]
+The last comparison follows from the decreasing function $\log(2b)/\sqrt b$ on this range. Two insertions above $2b$ together cost more than $1/b$, contrary to \eqref{charge}. Sections~8--9 cover all smaller $N$.
+
+\subhead{Relation to the singleton result}One can also combine the forced prefix in \href{https://github.com/oakplank/mathematics/blob/0a131c500412d1ffd0878d2a0f374f0c3261b808/erdos/295/harmonic-crossing/proof.md}{Branch's earlier work} with the singleton corollary of \yg{} for an eventual exclusion. The denominator estimate above permits additional changes and reaches the next length as well.
+
+\newpage
+\section{4\quad The second length and the tail}
+
+\thm{Theorem 3}As $N\to\infty$ suppose $|S|=h+c$, $c=o(b/\log^2 b)$, $U\ge b$ and $(c+1)\log U=o(b)$. Then
+\[
+              \log d_U=b+o(b),\qquad \liminf\frac{\log A_U}b\ge .017 .
+\]
+These estimates hold along any family with the stated hypotheses.
+
+\textit{Proof.} By \eqref{charge} there are at most $c+1$ terms above $b^2$, since their count is strictly less than $(c+1)/(1-1/b)$ and $c+2\le b$ eventually. Thus
+\[
+ \log\den(H+R_U)\le (2t+c)\log(b^2)+(c+1)\log U=o(b).
+\]
+Now \eqref{edit} yields the numerator bound. Also $\log\den H=b+o(b)$ by bounding above with $\lcm(1,\ldots,b)$ and using the proof of Lemma~2 for primes above $\epsilon b$, with arbitrary fixed $0<\epsilon<1$. Since $\den(r+s)$ divides $\den(r)\den(s)$, the log denominators of $H$ and $R_U$ differ by $o(b)$.\proofend
+
+For every shortest representation the known bound $c=O(\log N)$ suffices for Theorem~3 at any $b\le U\le\exp(b^\lambda)$ with fixed $0<\lambda<1$. See \href{https://github.com/oakplank/mathematics/blob/2ac71b59ffddd11fa4a8f5f0aeefa2cf9b39be32/erdos/295/typical-excess.md}{Branch and Codex} using the \href{https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/Short-Egyptian-fractions-September-25-2026/build/introduction.tex}{short-expansion theorem}.
+
+\subhead{Second largest denominator}Under the same hypothesis on $c$, take $U=b^2$ and let $y<Y$ be the two largest terms of $S$. They exceed $U$. Besides $Y$ there are at most $c$ terms above $U$. Thus $\den(H+1/Y)$ divides the product from Section~3 times at most $c$ factors bounded by $y$. By Lemma~2,
+\[
+                   c\log y\ge .017b-o(b)>b/60.
+\]
+This complements earlier estimates for the \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/12873}{largest denominator}.
+
+\subhead{Completing Theorem 1}If $c=1$ the cutoff leaves precisely $y,Y$. After deleting both, the other $h-1$ have sum at least $1-2\exp(-b/60)$. Any departure from the consecutive prefix loses at least $1/(b-1)-1/b$ from its sum, already below one. This forces the prefix. Conversely \eqref{crit} gives $1/y,1/Y<1/b$, so both denominators can be appended.
+
+For $c\ge2$ the midpoint estimate $H_m=\log(m+1/2)+\gamma+O(m^{-2})$ gives $b+1/2\ge\e(N-1/2)-O(1/N)$. For $c=1$ the exponentially small deficit gives $b-1/2=\e(N-1/2)+O(1/N)$. Substitution in $k=b-N+1+c$ gives the same lower bound in both cases when $S$ minimizes length.\proofend
+
+\newpage
+\section{5\quad The linear form for one harmonic block}
+
+We record exactly which parts of \yg{}, Sections~2--8, we use. Their construction for Problem 288 is recent. We give explicit estimates so the large-$b$ argument overlaps a reproducible finite check.
+
+Write $b=7a+r$ with $0\le r\le6$, $g=a+r-1$ and $D=\lcm(1,\ldots,3a)$. Consider
+\[
+ R(z)=\frac{b!}{a!\,g!}\,
+      \frac{\prod_{i=1}^{a}(z-i)}
+      {\prod_{i=0}^{3a}(z+i)\prod_{i=b-3a}^{b}(z+i)}
+   = \sum_{i=0}^{b}\frac{C_i}{z+i}.
+\]
+By taking residues, with the polynomial convention for negative upper indices,
+\[
+ C_i=(-1)^{a+i}\binom bi\binom{i+a}{a}\binom{b-3a-1-i}{g}.
+\]
+In particular $C_i=0$ between the two groups of poles. Set
+\[
+ Q=\sum_{i=0}^{3a}C_i,\qquad
+ P=\sum_{i=0}^{3a} C_i H_i+
+             \sum_{i=b-3a}^{b} C_i(H_i-H_b).
+\]
+Since $\sum_i C_i=0$ by decay at infinity, summation of the partial fractions yields
+\begin{equation}\label{integral}
+        I=\sum_{k\ge1}R(k)=-\sum_i C_i H_i=QH_b-P.
+\end{equation}
+The terms vanish for $1\le k\le a$ and are strictly positive thereafter. To see $DP\in\Z$, differentiate the Vandermonde identity for $\binom{b+t}{j}$ at $t=0$. For $j=b-i\le3a$ this expresses $\binom bj(H_b-H_{b-j})$ as an integer combination of $1/l$ with $1\le l\le j$. Explicitly,
+\[
+ \binom{b}{j}(H_b-H_{b-j})=\sum_{l=1}^j \frac{(-1)^{l-1}}{l}\binom b{j-l}.
+\]
+
+\subhead{The two inputs}Section~6 gives a common divisor $G$ of $Q$ and $DP$ with $D/G<\exp(.2069a)$. Section~7 gives $-.327a<\log I<-.326a$ and $|Q|<\exp(6.543a)$. Since $x\le3a$, take
+\[
+                 u=DQ/G,\qquad v=(DP-QD H_x)/G .
+\]
+Both are integers because $G\mid Q$ and $D H_x\in\Z$. Now $uH-v=DI/G$ and $|u|/(uH-v)=|Q|/I$, giving \eqref{small}.
+
+\newpage
+\section{6\quad An effective common divisor}
+
+For $b\ge\exp(10000)$ we have $a>\exp(9997)$. With $\theta$ and $\psi$ denoting the Chebyshev functions, we use
+\[
+        \theta(t)=\sum_{p\le t}\log p,\qquad \psi(t)=\log\lcm(1,\ldots,\fl t).
+\]
+Both differ from $t$ by less than $10^{-12}t$ for $\log t\ge9000$. Indeed \href{https://arxiv.org/pdf/2204.01980v2\#page=2}{Johnston and Yang, Theorem 1.1 and Corollary 1.2}, with the first line of \href{https://arxiv.org/pdf/2204.01980v2\#page=3}{Table 1}, give the common relative bound $10s^2\exp(-0.8\sqrt{s})$, decreasing for $s=\log t\ge9000$. This proves the prime estimate in Lemma~2 and gives $\log D<3.00001a$.
+
+Use rows I--IV of \yg{} with a smaller margin $\eta=10^{-7}$, and add row V. For each $(l,w)$ below and each $0\le j<4096$, except $j=0$ in row V, include in $G$ a factor $p$ per prime
+\[
+       a/(j+w-\eta)<p\le a/(j+l+\eta).
+\]
+\begin{center}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Row & I$_1$ & I$_2$ & II & III & IV & V\\
+\midrule
+$l$ & $1/5$ & $2/5$ & $4/7$ & $3/5$ & $4/5$ & $2/7$\\
+$w$ & $2/7$ & $3/7$ & $2/3$ & $2/3$ & $1$ & $1/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+An overlap contributes twice. All endpoints are between $a/4096$ and $5a$. The sum of the 24575 widths divided by $a$ lies in $(2.7931507,2.7931508)$ by rational arithmetic. The aggregate error in $\log G$ is at most $245750\cdot10^{-12}a$, so $\log G>2.79315a$.
+
+\subhead{Divisibility input}We invoke the exact block congruences (6) and the large-prime calculation of \href{https://github.com/AOZHIER/erdos-288-log-bounds/blob/2af1d229dc9353fd72b760e8e4c71d72b485d28a/manuscript/singleton-linear-form.md}{Yuan and Gao, Sections~3--6}. Here $p>\max(10^{10},\sqrt{a+b})$. Extending $j$ past $31$ is valid since their reductions (7) and (9) allow every upper quotient and any nonnegative lower quotient. The \href{\repo/blob/v1.0.0/review/constants.py}{corner checks} verify their residue comparisons with the new margin for each $r$. If $p$ occurs $s$ times, each $C_i$ is divisible by $p^{s-1}$, and the sum in each block $\fl{i/p}=\mathrm{const}$ on each side is divisible by $p^s$. This gives $p^s\mid Q$. For $p\le3a$ use $pH_i\equiv H_{\fl{i/p}}\pmod p$ within each block and $p\mid D$ to obtain $p^s\mid DP$.
+
+\subhead{Additional row}For V write $u=a\bmod p$, $v=7u+r-2p$, $z=4u+r-1-p$ and $e'=u+r-1$. These are the residues of $a,b,b-3a-1,g$. Here $v<z<e'$. If $C_i$ is nonzero modulo $p$, Lucas applied to $\binom bi$ gives $i\bmod p\le v$. Then the top low digit $z-(i\bmod p)$ in the last binomial is less than $e'$, a contradiction. Thus $p\mid C_i$ throughout. Since $j\ge1$ we have $p\le3a$.
+
+For $p>3a$ only I$_1$ with $j=0$ occurs. Then $b/2<p<5a$. The source pairs $C_{p+y}$ with $-C_y$ modulo $p$ for $0\le y\le b-p$ and shows that $P\equiv H_{b-p}\sum_{y=0}^{b-p} C_y\equiv0\pmod p$. A right pole with $i<p$ carries two factors of $p$ from the first two binomials in $C_i$, enough to absorb the possible $1/p$ in $H_b$ and still vanish modulo $p$.
+
+\newpage
+\section{7\quad Explicit bounds for the positive series}
+
+For $a<k\le100a$, with $s=k/a$ and $f(t)=t\log t$, $f(0)=0$, use
+\[
+ R(k)=\frac{b!}{a!\,g!}
+      \frac{((k-1)!)^2 (k+b-3a-1)!}{(k-a-1)!(k+3a)!(k+b)!}.
+\]
+Then $a^{-1}\log R(k)$ differs by less than $.0001$ from
+\[
+ F(s)=f(7)+2f(s)-f(s-1)-f(s+3)+f(s+4)-f(s+7).
+\]
+The sign of $F'$ is that of $-5s^2-11s+21$. The maximum occurs in $(1.225940,1.225941)$, where $|F'|<24$, and $-.32635<F(1.225940)<-.32634$. Thus the maximum is below $-.32631$. The nearest integer to $1.225940a$ supplies a lower bound. For $k>100a$, bound $R(k)$ by $b! k^{-5a-2}/(a!\,g!)$ and integrate from $100a$. The log of this bound on the tail divided by $a$ is at most $f(7)-5-5\log 100+.0001<-10$. Even after counting $100a$ terms we get
+\[
+                  \exp(-.327a)<I<\exp(-.326a).
+\]
+
+Put $B=b/2$. Integrate on $\Re z=-B$ closing to the right, where the residues sum to $Q$. On moving vertically from $-B$, every numerator factor increases in modulus by a ratio at most that for any denominator factor. Pair the factors and retain two extra denominator factors. Consequently
+\[
+ |R(-B+iy)|\le\frac{|R(-B)|}{1+(y/B)^2},\qquad
+ |Q|\le\frac b4\frac{b!}{a!g!}
+          \frac{\Gamma(B+a+1)\Gamma(B-3a)^2}{\Gamma(B+1)^3}.
+\]
+The log of the upper bound divided by $a$ is at most
+$f(7)+f(9/2)+2f(1/2)-3f(7/2)+.0001<6.543$.
+
+\subhead{Error control}Each log factorial or log gamma factor differs from $t\log t-t$ at its unshifted argument $0\le t\le120a$ by at most $30\log(300a)$. Integrate $\log$ to bound $\log(n!)$ for $n\ge1$ between $f(n)-n+1$ and this plus $\log n$. Use $\Gamma(n+1/2)=(2n)!\sqrt\pi/(4^n n!)$ and allow shifts of at most ten, costing at most $1+10\log(300a)$ by integration. A budget of $1000\log(300a)<.0001a$ covers each expression, including the outside factors. The fixed log values are checked by rational series.
+
+\newpage
+\section{8\quad Exclusion in the intermediate range}
+
+\br{} excludes a much longer finite range. For an independent check we adapt his large-prime reduction and use the continued fraction of just one rational number. Suppose $100000\le N\le\exp(10000)$ and $k=h$. Put $n=2N-1$, $m=2b-1$ and $s=\fl{b/2}$. Since $\sum_{j=N}^{2N-1}1/j<1$, we have $b\ge2N$.
+
+Every prime in $(s,2s]$ exceeds $b/2$ and has just one multiple among $N,\ldots,b$. Each omission or insertion through $3b$ affects at most one such prime. The remaining primes have to divide an insertion above $3b$, as a prime in only one denominator cannot cancel in an integral sum. By \eqref{charge} there can be at most one such insertion, say $Y$.
+
+In $\binom{2s}{s}$, primes at most $\sqrt{2s}$ contribute at most $\log(2s)$ each to the log, and primes in $(2s/3,s]$ contribute nothing. The bound $\theta(v)\le 2v\log2$ follows by induction using $\binom{2j}{j}\le 2^{2j}$ and $\binom{2j+1}j\le 2^{2j}$. Hence
+\[
+ \theta(2s)-\theta(s)\ge \frac{2s}3\log2-\sqrt{2s}\log(2s)-\log(2s+1).
+\]
+Subtracting $2(1+\sqrt{2b})\log b$ for edits still leaves more than $b/10$. Divide by $b$ and use $\log b/\sqrt b<13/447$, $\log(b+1)/b<13/200000$, $\log2>.69$ and $\sqrt2<1.415$. Thus $Y$ exists and exceeds $\exp(b/10)>n^{10}$.
+
+Removing $1/Y$ leaves $h-1$ fractions, so $0<1-H_{b-1}+H_{N-1}<n^{-10}$. Set $a_0=(\e-\e^{-1})/6$. We claim
+\begin{equation}\label{window}
+             |n^2(m/n-\e)-a_0|\le100/n^2.
+\end{equation}
+For $j\ge2$ the expansion of $\log((2j+1)/(2j-1))$ differs from
+\[
+          \frac1j+\frac16\left(\frac1{(2j-1)^2}-\frac1{(2j+1)^2}\right)
+\]
+by at most $j^{-5}$, by summing the two tails after the common cubic term. The errors from $N$ onward sum to at most $N^{-5}+1/(4N^4)\le8/n^4$. Thus $z=\log(m/(\e n))$ satisfies $|z-(n^{-2}-m^{-2})/6|\le9/n^4$ and $|z|\le n^{-2}$. Substituting $m/n=\e\,\e^z$ and using $|\e^z-1-z|\le z^2$, $|\e^{-2z}-1|\le3|z|$ yields \eqref{window}.
+
+\newpage
+\section{9\quad The integer certificate}
+
+Take $E=\sum_{j=0}^{5000}1/j!=A/B$, with $B=5000!>2^{50000}$. Since $0<\e-E<1/B$, $n<2^{20000}$ and $.391733<a_0<.391734$, equation \eqref{window} implies
+\[
+                  .391732<n^2(m/n-E)<.391735 .
+\]
+By Legendre's criterion the reduced fraction $p/q=m/n$ is an upper convergent of $E$. Write $n=gq$ and $z=q(pB-qA)>0$. The middle quantity equals $g^2 z/B$. For all $2644$ upper convergents with $q\le 2^{20000}$ the two integers
+\[
+ \fl{\sqrt{\frac{391732B}{10^6 z}}},\qquad
+ \fl{\sqrt{\frac{391735B}{10^6 z}}}
+\]
+coincide. Thus no $g$ can work. The \href{\repo/blob/v1.0.0/review/finite.py}{certificate} computes $p,q$ directly, checks the signed numerator against the Euclidean remainder in absolute value and uses only integer square roots.
+
+\subhead{Small starts}For $4\le N\le100000$ we implement the two filters of \br. Enclose each reciprocal between $\fl{2^{112}/j}/2^{112}$ and that value plus $2^{-112}$. Check the crossing using both sides. If the largest denominator is $Y$, then $Y\le1/(1-H_{b-1}+H_{N-1})$. Round the shortfall down for an integer ceiling $L$ on $Y$. Put $\Delta=H_b-H_{N-1}-1$. Use its upper bound to bound $t$ via $t(t-1)\le2b^2\Delta$.
+
+For $b\ge16$ at least $\pi(b)-\pi(b/2)-2t$ band primes must divide $Y$ by Section~8. Reject if their product would exceed $L$. Also, if $L<(b/2)^4$, charge each band prime $p$ the least of $1/p-1/b$, $1/b-1/(2p)$ and $1/(4b)$. An omitted prime pays directly. A retained prime must divide an insertion at least $2p$. An insertion assigned two or more primes exceeds $4b$ and receives at most three. Hence the sum of charges, rounded down, cannot exceed $\Delta$.
+
+Only $N=4,5,6,7,10,11,14$ remain. Enumerate increasing lists through $L$ using a common denominator. At a node with $j$ terms left and next denominator $i$, cut if the sum of the $j$ consecutive reciprocals from $i$ falls short. Test the final term by divisibility. The searches visit $43,9,31,188,390,3629,5509$ nodes respectively and find no solution. At $N=1,2,3$ the lists $(1)$, $(2,3,6)$ and $(3,4,5,6,20)$ give equality.\proofend
+
+\newpage
+\section{10\quad Consequences, sources and checks}
+
+\subhead{Counting cutoffs}For $N$ large, Theorem~1 forces two denominators above $N^3$ in every representation of length $h+1$. Thus \href{https://github.com/queelius/lefttosolve-ledger/blob/47b9e87267f7aa4434a47ee6599552e7c37f7a49/evidence/erdos295/README.md}{Towell, Theorem~2}, gives the following consequence of his preprint, writing $L_j$ for $j$ iterations of the natural log:
+\[
+           \#\{N\le X:k(N)\le h(N)+1\}
+              \ \le\ \frac{L_4(X)}{\log 2}+O(1).
+\]
+This is an application of his \href{https://github.com/queelius/lefttosolve-ledger/blob/47b9e87267f7aa4434a47ee6599552e7c37f7a49/evidence/erdos314/periodic.md}{gap theorem}. The weaker $O(L_3(X))$ follows from the \href{https://github.com/oakplank/mathematics/blob/0a131c500412d1ffd0878d2a0f374f0c3261b808/erdos/295/harmonic-crossing/proof.md}{harmonic-sum corollary of Branch and Codex} and \eqref{crit}. Neither counting result is needed for Theorems~1 and~3.
+
+\subhead{Earlier results}The \href{https://github.com/1337isnot1337/solved-conjectures/blob/0f68c661018a35056d4789f3af45be8bfa3464df/results/erdos-295-unit-fraction-length/short-intervals.md}{short-interval argument of Davis and Codex} and \two{} give power bounds for the first two lengths together. The \href{https://github.com/oakplank/mathematics/blob/0fa3675bbfed2e9a782a3db31e9aafd4e8479165/erdos/295/harmonic-crossing/saturation-range.md}{finite certificate of Branch} and \two{} exclude the first length to very large cutoffs. The \href{https://sciscape.io/p/58ef1669ce49a16d35bd2972a056a7f5f607a172d01fd6fc2ff3cdde77ca3b0a}{Wang campaign} also reports a criterion via the deficit numerator and a \href{https://sciscape.io/p/689db6f734e3d650baaa2e60f7931df18a953b5d7fd691fc284a308382b63649}{tail numerator bound} under hypotheses on the number of large terms. We use none of these claims from that campaign. Our main addition is the rational perturbation in Lemma~2 and its use to force two large denominators at every sufficiently large cutoff. The explicit estimates and finite check close the first-length classification.
+
+\subhead{Dependency record}The essential arithmetic input is from Ao Yuan and Qikai Gao, \href{https://github.com/AOZHIER/erdos-288-log-bounds/blob/2af1d229dc9353fd72b760e8e4c71d72b485d28a/manuscript/singleton-linear-form.md}{singleton linear form for Erdős 288}, 19 December 2026, revision \texttt{2af1d22}. The congruences are cited results of that manuscript. The numerical estimates use D.~R.~Johnston and A.~Yang, \href{https://arxiv.org/pdf/2204.01980v2}{\emph{Some explicit estimates for the error term in the prime number theorem}}. Our \href{\repo/tree/v1.0.0/lean}{Lean files} prove the signed transfer assuming the denominator and linear-form estimates, the edit bounds, and the exclusion for a given start under the resulting numerical hypotheses. The prime estimates, the construction of the linear form and the continued-fraction argument are written mathematics. The \href{\repo/tree/v1.0.0/review}{Python checks} use exact arithmetic. There is no claim of a fully formal proof of Theorem~1.
+
+\subhead{Contributions}Juan Soriano (@juankysoriano) initiated and leads the project. OpenAI Codex (GPT-6) developed and wrote the mathematics, proof files, tests and paper. Separate Codex work contributed to the proofs and internal review. No human verification, outside endorsement or priority ruling is implied. Corrections and dated references are welcome via the \href{\repo}{project repository}.
+\end{document}

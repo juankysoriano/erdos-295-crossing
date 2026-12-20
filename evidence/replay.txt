@@ -1,0 +1,29 @@
+PASS  witnesses at N = 1, 2, 3
+PASS  eight terms at N = 4 without the full prefix
+PASS  N = 4 through 100000, with 7 residual searches
+      search nodes 43 9 31 188 390 3629 5509
+PASS  2644 upper convergents through denominator 2^20000
+PASS  interval sum in (2.7931507, 2.7931508)
+PASS  rational enclosures for the series and contour estimates
+PASS  exponent comparisons in the signed transfer
+PASS  affine residue conditions for the six rows
+PASS  finite divisibility checks, double, large, by row 15627 1323 9736 [10175, 1192, 2044, 1323, 2034, 182]
+'Crossing.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.edit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.sum_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.gap_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.edit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.one_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.clear_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.tail_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.two_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.exclude_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.signed_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.form_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.exclude_via_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  all 14 declarations from Audit use standard axioms only
+PASS  Lean rejected forcing a third large term
+PASS  Lean rejected allowing zero in the strict lower endpoint
+replaying Audit with --fresh
+PASS  fresh kernel replay of Audit and its imports
